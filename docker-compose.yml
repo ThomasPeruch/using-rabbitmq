@@ -1,0 +1,17 @@
+version: '3.2'
+services:
+  rabbitmq:
+    image: rabbitmq:4.3.4-management-alpine
+    container_name: rabbitmq
+    ports:
+      - 5672:5672
+      - 15672:15672
+    volumes:
+      - ./volumes/data/:/var/lib/rabbitmq/
+      - ./volumes/logs/:/var/log/rabbitmq/
+    networks:
+      - rabbitmq_netwrok
+
+networks:
+  rabbitmq_netwrok: 
+    driver: bridge
